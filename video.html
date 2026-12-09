@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Journey</title>
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+body{
+background:#0f001f;
+color:white;
+font-family:Arial;
+}
+/* HEADER */
+header{
+position:fixed;
+top:0;
+width:100%;
+background:rgba(20,0,40,0.7);
+backdrop-filter:blur(10px);
+z-index:1000;
+}
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+}
+.logo{
+color:#d8b4ff;
+font-size:30px;
+cursor:pointer;
+transition:.4s;
+}
+.logo:hover{
+color:white;
+transform:scale(1.08);
+text-shadow:0 0 15px #c084fc;
+}
+/* VIDEO */
+.hero-video{
+height:calc(100vh - 70px);
+padding-top:70px;
+position:relative;
+overflow:hidden;
+}
+.hero-video video{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+footer{
+    background:#1a0029;
+    height:70px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    color:#fff;
+    font-size:20px;
+}
+.well{
+    position:absolute;
+    right:35px;
+    top:50%;
+    transform:translateY(-50%);
+    width:180px;
+    height:55px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(135deg,#8a2be2,#c084fc);
+    box-shadow:0 0 18px rgba(192,132,252,.5);
+    cursor:pointer;
+    transition:0.4s;
+}
+.well:hover{
+    transform:translateY(-50%) scale(1.05);
+    box-shadow:0 0 30px rgba(192,132,252,.8);
+}
+.home-btn{
+    font-size:28px;
+    font-weight:bold;
+    color:#fff;
+    margin:0;
+    animation:none;
+}
+/* FOOTER */
+.footer{
+text-align:center;
+padding:25px;
+background:#120022;
+}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<h2 class="logo">SoniaWorld</h2>
+</nav>
+</header>
+<section class="hero-video">
+<video src="journey.mp4" autoplay muted loop></video>
+</section>
+<footer class="footer">
+    </div>
+   <a href="index.html"><button class="well"><p class="home-btn">Go Home</p></button> </a>
+    <div class="text-box">
+<p>
+© 2026 Sonia | Always Learning, Always Improving
+</p>
+</footer>
+</body>
+</html>

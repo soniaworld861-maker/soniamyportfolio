@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Neon Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#090114;
+}
+body::before{
+content:'';
+position:absolute;
+width:350px;
+height:350px;
+background:#8a2be2;
+filter:blur(150px);
+left:-80px;
+top:-80px;
+}
+body::after{
+content:'';
+position:absolute;
+width:350px;
+height:350px;
+background:#ff00ff;
+filter:blur(150px);
+right:-80px;
+bottom:-80px;
+}
+.calculator{
+width:370px;
+padding:25px;
+border-radius:30px;
+background:rgba(255,255,255,.07);
+backdrop-filter:blur(25px);
+border:1px solid rgba(255,255,255,.15);
+box-shadow:0 0 30px rgba(170,0,255,.35);
+}
+.display{
+width:100%;
+height:90px;
+border:none;
+outline:none;
+border-radius:20px;
+background:#130320;
+color:#fff;
+font-size:38px;
+text-align:right;
+padding:20px;
+margin-bottom:20px;
+}
+.buttons{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px;
+}
+button{
+height:70px;
+border:none;
+border-radius:18px;
+font-size:22px;
+cursor:pointer;
+background:#1d1031;
+color:#fff;
+transition:.3s;
+}
+button:hover{
+transform:translateY(-4px);
+box-shadow:0 0 20px #bb55ff;
+}
+.operator{
+background:#8a2be2;
+}
+.equal{
+background:#ff008c;
+grid-column:span 2;
+}
+.clear{
+background:#ff3d3d;
+}
+</style>
+</head>
+<body>
+<div class="calculator">
+
+<input
+type="text"
+class="display"
+id="display"
+readonly>
+
+<div class="buttons">
+<button class="clear" onclick="clr()">AC</button>
+<button class="operator" onclick="del()">⌫</button>
+<button class="operator" onclick="add('%')">%</button>
+<button class="operator" onclick="add('/')">÷</button>
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+<button class="operator" onclick="add('*')">×</button>
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+<button class="operator" onclick="add('-')">−</button>
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+<button class="operator" onclick="add('+')">+</button>
+<button onclick="add('0')">0</button>
+<button onclick="add('.')">.</button>
+<button class="equal" onclick="calculate()">=</button>
+</div>
+</div>
+<script>const display = document.getElementById("display");
+function add(value){
+    display.value += value;
+}
+function clr(){
+    display.value = "";
+}
+function del(){
+    display.value = display.value.slice(0, -1);
+}
+function calculate(){
+    try{
+        display.value = eval(display.value);
+    }
+    catch{
+        display.value = "Error";
+        setTimeout(() => {
+            display.value = "";
+        },1000);
+    }
+}
+</script>
+
+</body>
+</html>

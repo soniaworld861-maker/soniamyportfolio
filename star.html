@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Star Rating</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#100020,#2b0050,#6f2cff);
+}
+
+.card{
+    width:400px;
+    padding:35px;
+    text-align:center;
+    border-radius:20px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,.15);
+    box-shadow:0 0 30px rgba(192,132,252,.4);
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 0 40px #c084fc;
+}
+
+h2{
+    color:#fff;
+    margin-bottom:25px;
+    font-size:35px;
+}
+
+.stars{
+    font-size:50px;
+    cursor:pointer;
+}
+
+.stars span{
+    color:#777;
+    transition:.3s;
+}
+
+.stars span:hover,
+.stars span.active{
+    color:#FFD700;
+    text-shadow:0 0 15px gold;
+    transform:scale(1.2);
+}
+
+#result{
+    margin-top:25px;
+    font-size:22px;
+    color:#fff;
+}
+
+button{
+    margin-top:25px;
+    padding:12px 35px;
+    border:none;
+    border-radius:30px;
+    background:#c084fc;
+    color:#111;
+    font-size:17px;
+    cursor:pointer;
+    transition:.4s;
+}
+
+button:hover{
+    background:#a855f7;
+    color:#fff;
+    transform:translateY(-4px);
+    box-shadow:0 0 20px #c084fc;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Rate Our Service</h2>
+
+    <div class="stars">
+        <span onclick="rating(1)">★</span>
+        <span onclick="rating(2)">★</span>
+        <span onclick="rating(3)">★</span>
+        <span onclick="rating(4)">★</span>
+        <span onclick="rating(5)">★</span>
+    </div>
+
+    <div id="result">Your Rating: 0/5</div>
+
+    <button onclick="submitRating()">Submit</button>
+</div>
+
+<!-- Confetti Library -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<script>
+
+let stars = document.querySelectorAll(".stars span");
+let value = 0;
+
+function rating(num){
+
+    value = num;
+
+    stars.forEach((star,index)=>{
+
+        if(index < num){
+            star.classList.add("active");
+        }else{
+            star.classList.remove("active");
+        }
+
+    });
+
+    document.getElementById("result").innerHTML = "Your Rating: " + num + "/5";
+}
+
+function submitRating(){
+
+    if(value==0){
+        alert("Please select a rating ⭐");
+        return;
+    }
+
+    if(value==5){
+
+        // Left Side
+        confetti({
+            particleCount:120,
+            spread:80,
+            origin:{x:0,y:0.6}
+        });
+
+        // Right Side
+        confetti({
+            particleCount:120,
+            spread:80,
+            origin:{x:1,y:0.6}
+        });
+
+        // Center Blast
+        setTimeout(function(){
+            confetti({
+                particleCount:250,
+                spread:150,
+                origin:{x:0.5,y:0.5}
+            });
+        },300);
+
+    }
+
+    alert("🎉 Thanks for your " + value + " Star Rating!");
+
+}
+
+</script>
+
+</body>
+</html>
